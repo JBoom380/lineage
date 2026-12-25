@@ -7,22 +7,32 @@
 <meta name="referrer" content="no-referrer">
 <title>Family</title>
 <style>
-:root{--ink:#1A2230;--sec:#4A5466;--bg:#141B2E;--card:#FFFFFF;--hair:#DDD8CC;--acc:#24325A;--gold:#D9A520;--red:#A8322D}
+@font-face{font-family:"Crimson Pro";src:url(fonts/crimson.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#1A1A1A;--sec:#4A5160;--navy:#1C244A;--card:#FFFFFF;--hair:#DDD8CC;--acc:#1C244A;--gold:#E8B52A;--red:#B23535;--argent:#F7F5EF}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 20%,#25305A 0%,#141B2E 60%,#0E1322 100%) fixed;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;gap:22px}
-.hero{display:flex;flex-direction:column;align-items:center;gap:8px}
-.crest{display:block;width:min(84vw,380px);height:auto;max-height:50vh;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45));animation:rise .7s cubic-bezier(.22,.61,.36,1) both}
-.credit{margin:0;font-size:13px;color:#C9C3B4;letter-spacing:.02em}
-@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+html,body{margin:0;min-height:100%;background:#1C244A radial-gradient(ellipse 90% 70% at 50% 28%,#28336a 0%,#1C244A 55%,#121833 100%) fixed;color:var(--ink);font:17px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#gate{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 20px 18px}
+.hero{position:relative;display:flex;justify-content:center;margin-bottom:clamp(28px,4.5vh,56px)}
+.hero::before{content:"";position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(247,245,239,.10),rgba(232,181,42,.05) 45%,rgba(28,36,74,0) 100%);pointer-events:none}
+.crest{position:relative;display:block;height:min(35vh,380px);width:auto;max-width:78vw;animation:rise .7s cubic-bezier(.22,.61,.36,1) both}
+.credit{margin:20px 0 0;font-size:13px;line-height:1.4;color:#C9C3B4;letter-spacing:.02em;text-align:center}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.crest{animation:none}}
+@media (min-width:900px) and (min-height:600px){
+#gate{display:grid;grid-template-columns:auto 360px;grid-template-areas:"hero card" "credit credit";column-gap:clamp(80px,9vw,140px);align-content:center;justify-content:center}
+.hero{grid-area:hero;margin:0}.box{grid-area:card;align-self:center}.credit{grid-area:credit;margin-top:28px}
+.crest{height:min(76vh,640px);max-width:none}
+}
 .box{width:100%;max-width:360px;background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:32px 26px;box-shadow:0 10px 40px rgba(0,0,0,.25);border-top:4px solid var(--gold)}
-h1{font:600 28px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0 0 6px}
+.box{flex:0 0 auto}
+h1{font:400 34px/1.15 "Crimson Pro","Iowan Old Style",Georgia,serif;letter-spacing:.01em;margin:0 0 6px;color:var(--navy)}
 p{margin:0 0 22px;color:var(--sec)}
 label{display:block;font-size:15px;color:var(--sec);margin-bottom:6px}
 input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;background:#FCFBF8;min-height:48px}
 input:focus{outline:2px solid var(--acc);outline-offset:1px}
-button{margin-top:16px;width:100%;min-height:48px;font:600 17px/1 inherit;font-family:inherit;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer}
+button{margin-top:16px;width:100%;min-height:48px;font:600 17px/1 "Inter",system-ui,sans-serif;letter-spacing:.01em;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer}
 button:disabled{opacity:.6}
 .row{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;color:var(--sec)}
 .row input{width:20px;min-height:20px;height:20px}
@@ -32,7 +42,7 @@ button:disabled{opacity:.6}
 </head>
 <body>
 <div id="gate">
-  <div class="hero"><img class="crest" src="crest.svg" alt="Family coat of arms"><p class="credit">Design by John Slagboom. Art by Caleb Yee.</p></div>
+  <div class="hero"><img class="crest" src="crest.svg" alt="Slagboom family coat of arms" width="1060" height="1783" decoding="async"></div>
   <form class="box" id="f" autocomplete="off">
     <h1>Family</h1>
     <p>This site is private. Enter the password to open it.</p>
@@ -42,6 +52,7 @@ button:disabled{opacity:.6}
     <button id="go" type="submit">Open</button>
     <div id="msg" role="status" aria-live="polite"></div>
   </form>
+  <p class="credit">Design by John Slagboom. Art by Caleb Yee.</p>
 </div>
 <script src="vault.js"></script>
 <script>
